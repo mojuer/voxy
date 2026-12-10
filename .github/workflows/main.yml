@@ -28,3 +28,19 @@ jobs:
       with:
         name: voxy-mod-jar
         path: build/libs/*.jar
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Build with Gradle
+      run: ./gradlew build
+
+    - name: Trim JAR for release
+      run: python tools/trim_jar.py
+
+    - name: Upload Mod JAR
+      uses: actions/upload-artifact@v4
+      with:
+        name: voxy-mod-jar
+        path: build/libs/*slim*.jar  # 注意这里改成只提取 slim 包
